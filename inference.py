@@ -62,7 +62,7 @@ def evaluate_track1(img_output, txt_output, txt_list, img_list, k=10):
 
         # print(txt_id[i])
         # print(gt[i])
-        gt_ids = [int(x) for x in gt[i].split(';')]
+        gt_ids = [int(x) for x in str(gt[i]).split(';')]
 
         # Top-K text indices by similarity
         k = 10
@@ -83,19 +83,19 @@ def evaluate_track1(img_output, txt_output, txt_list, img_list, k=10):
     return np.mean(recalls)
 
 #Define target device
-device = qai_hub.Device("XR2 Gen 2 (Proxy)")
+device = qai_hub.Device("Arduino VENTUNO Q")
 
 
 
 # TODO: Define tasks with their corresponding compiled job IDs and dataset IDs
 tasks = {
     "text": {
-        "compiled_id": "",
-        "dataset_id": ""
+        "compiled_id": "jpvynm8jp",
+        "dataset_id": "d9ygkgz19"
     },
     "image": {
-        "compiled_id": "",
-        "dataset_id": ""
+        "compiled_id": "jpyky2l7g",
+        "dataset_id": "d95pnp0n2"
     }
 }
 
@@ -120,10 +120,12 @@ for task_name, info in tasks.items():
         outputs[task_name] = None
     else:
         inference_output = inference_job.download_output_data()
-        outputs[task_name] = inference_output['output_0']
+        print(f"{task_name} output keys: {list(inference_output)}")
+        outputs[task_name] = next(iter(inference_output.values()))
 
 text_output = outputs["text"]
 image_output = outputs["image"]
 
+np.savez('device_outputs.npz', image=np.vstack(image_output), text=np.vstack(text_output))
 result = evaluate_track1(image_output, text_output, "dataset/txt_list.csv", "dataset/img_list.csv")
 print(result)

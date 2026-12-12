@@ -1,8 +1,22 @@
-# LPCVC 2026 Track 1 - Image-to-Text Retrieval Sample Solution
+# LPCVC 2027 Track 1 - Image-to-Text Retrieval Sample Solution
 
 ## For Submissions
 
 Check out [this repo](https://github.com/lpcvai/25LPCVC_AIHub_Guide) for more details on how to run models on AIHub.
+
+## **Precompiled Models**
+
+Adapted from [26LPCVC_Track1_Sample_Solution](https://github.com/lpcvai/26LPCVC_Track1_Sample_Solution), retargeted to **Arduino VENTUNO Q**.
+The compiled CLIP encoders (QNN DLC) are in `compiled/`, stored with Git LFS (run `git lfs pull` after cloning).
+
+| File | AI Hub compile job | Model ID | Input |
+|---|---|---|---|
+| `compiled/image_encoder.dlc` | `jpyky2l7g` | `mnlv39d03` | `image`: (1, 3, 224, 224) |
+| `compiled/text_encoder.dlc` | `jpvynm8jp` | `mn1zej60z` | `text`: (1, 77) |
+
+Compile options: `--target_runtime qnn_dlc --truncate_64bit_io`
+
+---
 
 ## Overview
 
@@ -44,8 +58,8 @@ This repository contains Python scripts designed to extract, compile, and profil
 ### **Step 1: Clone the Repository**
 
 ```bash
-git clone https://github.com/lpcvai/26LPCVC_Track1_Sample_Solution.git
-cd 26LPCVC_Track1_Sample_Solution
+git clone https://github.com/rred5/27LPCVC_Track1_Sample_Solution.git
+cd 27LPCVC_Track1_Sample_Solution
 ```
 
 ### **Step 2: Install Dependencies**

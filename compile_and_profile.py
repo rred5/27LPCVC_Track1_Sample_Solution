@@ -59,7 +59,7 @@ except onnx.checker.ValidationError as e:
     print("Text ONNX model validation failed ❌")
     print(e)
 
-target_device = qai_hub.Device("XR2 Gen 2 (Proxy)")
+target_device = qai_hub.Device("Arduino VENTUNO Q")
 
 # Submit compilation jobs
 print("\nSubmitting compilation jobs to QAI Hub...")
@@ -80,12 +80,12 @@ print(f"Text compilation job ID: {txt_id}")
 
 # Submit profiling jobs
 print("\nSubmitting profiling jobs to QAI Hub...")
-run_profile(
-    model=qai_hub.get_job(img_id).get_target_model(), 
+print("Profile job:", run_profile(
+    model=qai_hub.get_job(img_id).get_target_model(),
     device=target_device
-)
-run_profile(
+))
+print("Profile job:", run_profile(
     model=qai_hub.get_job(txt_id).get_target_model(), 
     device=target_device
-)
+))
 print("Profiling jobs submitted for both models.")
